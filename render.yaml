@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: pc-bridge
+    runtime: python
+    plan: free
+    region: ohio
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server/server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: OPERATOR_TOKEN
+        generateValue: true
+      - key: DEVICE_TOKEN
+        generateValue: true

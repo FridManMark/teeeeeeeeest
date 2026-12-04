@@ -1,0 +1,28 @@
+{
+  "mode": "confirm",
+  "workdir": "C:\\AI-Tasks",
+  "allow": {
+    "status": true,
+    "run": true,
+    "list": true,
+    "read": true,
+    "write": true
+  },
+  "allow_outside_workdir": false,
+  "run_timeout": 120,
+  "max_output_chars": 100000,
+  "confirm_timeout": 120,
+  "deny_patterns": [
+    "\\brm\\s+-rf\\s+(/|~|[A-Za-z]:\\\\?)\\s*$",
+    "Remove-Item\\s+.*-Recurse.*(C:\\\\|/)\\s*$",
+    "format\\s+[A-Za-z]:",
+    "Format-Volume",
+    "\\bmkfs\\b",
+    "\\bdiskpart\\b",
+    "\\breg\\s+delete\\b",
+    "Stop-Computer",
+    "Restart-Computer",
+    "\\bshutdown\\b",
+    "Remove-Item\\s+.*-Recurse\\s+.*\\*"
+  ]
+}
